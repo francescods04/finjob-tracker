@@ -1,0 +1,343 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Geist Mono", monospace;
+
+  /* Ivory Ledger — cream paper, navy ink, oxblood accent */
+  --background: #f3eee2;          /* warm cream paper */
+  --foreground: #15192a;          /* deep navy ink */
+  --card: #faf6ea;                /* lighter paper, "card" */
+  --card-foreground: #15192a;
+  --popover: #faf6ea;
+  --popover-foreground: #15192a;
+
+  --primary: #15192a;             /* navy ink — primary actions */
+  --primary-foreground: #f3eee2;  /* cream on navy */
+  --secondary: #ebe4d2;           /* slightly darker paper */
+  --secondary-foreground: #15192a;
+  --muted: #ece5d3;
+  --muted-foreground: #6b6757;    /* warm muted */
+
+  --accent: #7c1d2e;              /* oxblood / burgundy — the signature */
+  --accent-foreground: #f3eee2;
+  --destructive: #a83232;
+  --destructive-foreground: #fafafa;
+
+  --border: #15192a26;            /* navy ink @ 15% */
+  --input: #ece5d3;
+  --ring: #15192a;
+
+  --bull: #1e6b48;                /* forest green */
+  --bear: #a83232;                /* muted red */
+  --gold: #a17a2c;                /* refined gold */
+  --rule: #15192a14;              /* hairline dividers */
+
+  --chart-1: #7c1d2e;
+  --chart-2: #1e6b48;
+  --chart-3: #a17a2c;
+  --chart-4: #15192a;
+  --chart-5: #4a5d8f;
+  --radius: 2px;
+  --sidebar: #f3eee2;
+  --sidebar-foreground: #15192a;
+  --sidebar-primary: #15192a;
+  --sidebar-primary-foreground: #f3eee2;
+  --sidebar-accent: #ebe4d2;
+  --sidebar-accent-foreground: #15192a;
+  --sidebar-border: #15192a26;
+  --sidebar-ring: #15192a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-bull: var(--bull);
+  --color-bear: var(--bear);
+  --color-gold: var(--gold);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: var(--radius);
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+  --radius-4xl: 10px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  html {
+    @apply bg-background;
+  }
+  .font-mono, code, kbd, samp {
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+/* ───────── Decorative primitives ───────── */
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-feature-settings: "ss01", "ss02", "ss03", "salt", "calt";
+  }
+
+  /* Hairline rule used between table rows */
+  .rule {
+    background-image: linear-gradient(
+      to right,
+      transparent,
+      var(--rule) 12%,
+      var(--rule) 88%,
+      transparent
+    );
+    height: 1px;
+  }
+
+  /* Dotted "perforation" rule (newspaper fold) */
+  .perf {
+    background-image: radial-gradient(
+      circle,
+      var(--border) 1px,
+      transparent 1px
+    );
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 1px;
+  }
+
+  /* CRT-style scan lines overlay */
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(21, 25, 42, 0.08) 2px,
+      rgba(21, 25, 42, 0.08) 3px
+    );
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.45;
+  }
+
+  /* Subtle paper grain — light theme */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.10  0 0 0 0 0.16  0 0 0 0.5 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+  }
+
+  /* Soft warm vignette */
+  .vignette {
+    position: relative;
+  }
+  .vignette::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      rgba(21, 25, 42, 0.10) 100%
+    );
+  }
+
+  /* Column rule used in editorial layouts */
+  .col-rule {
+    position: relative;
+  }
+  .col-rule + .col-rule::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--border);
+  }
+  @media (min-width: 768px) {
+    .col-rule + .col-rule::before {
+      left: -1.5rem;
+    }
+  }
+
+  /* Blinking cursor */
+  .cursor-blink::after {
+    content: "_";
+    margin-left: 0.05em;
+    animation: blink 1.05s steps(2, end) infinite;
+    color: var(--accent);
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  /* Pulse dot — default to bull green */
+  .pulse-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  .pulse-dot::before,
+  .pulse-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .pulse-dot::after {
+    animation: pulse 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    80%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  /* Tape print reveal — clip-path strip */
+  .tape-reveal {
+    animation: tape 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes tape {
+    0% { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+    100% { clip-path: inset(0 0 0 0); opacity: 1; }
+  }
+
+  /* Staggered fade-up for list items */
+  .rise > * {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+  .rise > *:nth-child(1) { animation-delay: 0ms; }
+  .rise > *:nth-child(2) { animation-delay: 60ms; }
+  .rise > *:nth-child(3) { animation-delay: 120ms; }
+  .rise > *:nth-child(4) { animation-delay: 180ms; }
+  .rise > *:nth-child(5) { animation-delay: 240ms; }
+  .rise > *:nth-child(6) { animation-delay: 300ms; }
+  .rise > *:nth-child(7) { animation-delay: 360ms; }
+  .rise > *:nth-child(8) { animation-delay: 420ms; }
+  .rise > *:nth-child(9) { animation-delay: 480ms; }
+  .rise > *:nth-child(10) { animation-delay: 540ms; }
+  .rise > *:nth-child(n+11) { animation-delay: 600ms; }
+  @keyframes rise {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Marquee — pure CSS ticker */
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+  .marquee-slow {
+    animation-duration: 90s;
+  }
+  .marquee-fast {
+    animation-duration: 40s;
+  }
+  .marquee-paused:hover .marquee {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Heatmap bar (CV match score) */
+  .heat-bar {
+    background: linear-gradient(
+      90deg,
+      var(--bear) 0%,
+      var(--bear) 35%,
+      var(--gold) 50%,
+      var(--gold) 65%,
+      var(--bull) 100%
+    );
+  }
+
+  /* Soft accent glow — used very sparingly */
+  .glow-accent {
+    text-shadow: 0 0 1px rgba(124, 29, 46, 0.3);
+  }
+
+  /* Diagonal hatch */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 6px,
+      var(--border) 6px,
+      var(--border) 7px
+    );
+  }
+}

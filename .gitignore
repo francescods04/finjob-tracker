@@ -1,0 +1,26 @@
+# FinJob Tracker
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.next/
+.pytest_cache/
+pgdata/
+
+# Temp scraping files
+backend/batch_*.json
+backend/result_*.json
+backend/push_result_*.json
+backend/test_*.py
+backend/seed_jobs.py
+backend/full_push.py
+backend/generate_excel.py
+backend/generate_sources.py
+backend/generate_verified_excel.py
+backend/verify_urls.py
+backend/rebuild_pipeline.py
+
+# OS files
+.DS_Store

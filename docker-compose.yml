@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: finjob-postgres
+    environment:
+      POSTGRES_USER: finjob
+      POSTGRES_PASSWORD: finjob_secret
+      POSTGRES_DB: finjob_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finjob -d finjob_tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: finjob-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://finjob:finjob_secret@postgres:5432/finjob_tracker
+      DATABASE_URL_SYNC: postgresql://finjob:finjob_secret@postgres:5432/finjob_tracker
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+
+volumes:
+  pgdata:
